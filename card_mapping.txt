@@ -1,0 +1,34 @@
+cards: 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K, A, 2, little Joker, big Joker
+mapping: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
+
+
+state space format: state = [1, 4, 2, 0, 0, ...., 1]
+    with state[i], i representing wich card, value state[i] representing for that given card how many of that the hand has
+
+    constrains: - dim(state) = (15, )
+                - state[i] <= 4 for all i 
+                - sum(state) = 27
+
+
+combinations
+- single 3: [1, 0, 0, ...., 0]
+- pair 44: [0, 2, 0, ...., 0]
+- triple 555: [0, 0, 3, 0, 0, ...., 0]
+    (can ignore for now)
+    - bomb: 4444: [0, 0, 0, 4, ..., 0]
+    - triple plus one AAA3: [3, 0, 1, ..., 0]
+    - straight 34567: [0, 0, 1, 1, 1, 1, 1, ...., 0]
+    - ultimate bomb little joker & big joker: [0, 0, ...., 1, 1]
+
+rank
+- big joker > little joker > 2 > A > K> Q>J> 10>9>8>.....>3
+
+
+flow:
+0. start with any of the two players
+1. the first player can deal any types from the combinations
+2. the second player has to match the prev player's combination type, and with a greater rank; if the second player cannot play
+a car/cards satisfying these, they have to pass
+3. when someone passes, the opponent to the passed player can start a fresh round, go back to step 1 again
+4. play until one of the players has 0 card, the one first reaching 0 card wins
+

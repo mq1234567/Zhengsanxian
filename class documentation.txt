@@ -1,0 +1,21 @@
+class ZhengSanXianSimpleEnv
+- attributes
+    - 
+
+
+
+
+step update flow:
+- take last move, current player, player 1 hand, player 2 hand, moves history
+- if current player is 0 (the agent):
+    - calculate a set of valid moves using the filter move function
+    - sample one value from action space, and use it to pick a move from the set of valid moves
+    - update the player0's hand, last move, move history
+    - check winning condition, if met, terminate
+    - switch current player to player 1
+- if current player is 1 (user):
+    - calculate a set of valid moves using the filter move function
+    - let user input which valid move to pick
+    - update the player1's hand, last move, move history
+    - check winning condition, if met, terminate
+    - switch current player to player 0
