@@ -1,8 +1,8 @@
 class ZhengSanXianSimpleEnv
+- constructor
+    - `ZhengSanXianSimpleEnv(play_with_user=False)`
 - attributes
-    - 
-
-
+    - `play_with_user`: False for self-play, True for manual user input on player 1 turns
 
 
 step update flow:
